@@ -1,0 +1,55 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --color-canvas: #f4f3ef;
+  --color-panel: #ffffff;
+  --color-ink: #1a1a1a;
+  --color-ink-soft: #45433e;
+  --color-muted: #7a776f;
+  --color-line: #e2dfd7;
+  --color-claret: #8a1c3a;
+  --color-claret-deep: #6d1530;
+  --color-claret-wash: #f8e9ed;
+  --color-ok: #1f7a4d;
+  --color-ok-wash: #e5f3ec;
+  --color-warn: #a86a12;
+  --color-warn-wash: #fbf1df;
+  --color-bad: #b42318;
+  --color-bad-wash: #fde9e7;
+}
+
+@layer base {
+  html {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    font-family: var(--font-sans);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-claret);
+    outline-offset: 2px;
+  }
+  button,
+  input,
+  select {
+    font: inherit;
+  }
+}
+
+/* Ruled ledger paper behind the empty state */
+.ledger {
+  background-color: #fffdf8;
+  background-image:
+    linear-gradient(to right, transparent 3.25rem, rgb(138 28 58 / 0.25) 3.25rem, rgb(138 28 58 / 0.25) calc(3.25rem + 1px), transparent calc(3.25rem + 1px)),
+    repeating-linear-gradient(to bottom, transparent 0 1.9rem, rgb(29 78 216 / 0.09) 1.9rem calc(1.9rem + 1px));
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
